@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AnekaTaskScheduler.Data\AnekaTaskScheduler.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Aneka">
+      <HintPath>..\lib\Aneka.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Aneka.Tasks">
+      <HintPath>..\lib\Aneka.Tasks.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+</Project>

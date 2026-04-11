@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AnekaTaskScheduler.Core\AnekaTaskScheduler.Core.csproj" />
+    <ProjectReference Include="..\AnekaTaskScheduler.Data\AnekaTaskScheduler.Data.csproj" />
+  </ItemGroup>
+</Project>

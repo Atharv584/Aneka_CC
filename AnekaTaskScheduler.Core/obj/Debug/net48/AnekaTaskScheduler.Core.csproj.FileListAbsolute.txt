@@ -1,0 +1,15 @@
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.csproj.AssemblyReference.cache
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.AssemblyInfoInputs.cache
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.AssemblyInfo.cs
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.csproj.CoreCompileInputs.cache
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\AnekaTaskScheduler.Core.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\AnekaTaskScheduler.Core.pdb
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\System.Data.SQLite.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\Aneka.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\Aneka.Tasks.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\AnekaTaskScheduler.Data.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\bin\Debug\net48\AnekaTaskScheduler.Data.pdb
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTas.501C1998.Up2Date
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.dll
+C:\Users\Atharv\Desktop\aneka\AnekaTaskScheduler.Core\obj\Debug\net48\AnekaTaskScheduler.Core.pdb

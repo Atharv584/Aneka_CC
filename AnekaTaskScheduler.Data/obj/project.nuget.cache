@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Fvco3Fy0iUU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Atharv\\Desktop\\aneka\\AnekaTaskScheduler.Data\\AnekaTaskScheduler.Data.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Atharv\\.nuget\\packages\\stub.system.data.sqlite.core.netframework\\1.0.118\\stub.system.data.sqlite.core.netframework.1.0.118.nupkg.sha512",
+    "C:\\Users\\Atharv\\.nuget\\packages\\system.data.sqlite.core\\1.0.118\\system.data.sqlite.core.1.0.118.nupkg.sha512"
+  ],
+  "logs": []
+}

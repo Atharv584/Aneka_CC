@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<psm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<name>Aneka Blast</name>
+        <description>BLAST simulation</description>
+        <workspace>C:\Projects\Explorer\blast</workspace>
+        <parameters>
+            	<single name="programName" type="String" comment="The name of the program" value="blastn" />
+            	<single name="database" type="String" comment="The database file" value="ecoli.nt" />
+            	<range name="sequenceNumber" type="String" comment="The sequence of the input/output" from="0" to="2" interval="1" />
+         </parameters>
+         <sharedFiles>
+            	<file path="blastall.exe" vpath="blastall.exe" />
+            	<file path="ecoli.nt.nhr" vpath="ecoli.nt.nhr" />
+            	<file path="ecoli.nt.nin" vpath="ecoli.nt.nin" />
+            	<file path="ecoli.nt.nnd" vpath="ecoli.nt.nnd" />
+            	<file path="ecoli.nt.nni" vpath="ecoli.nt.nni" />
+            	<file path="ecoli.nt.nsd" vpath="ecoli.nt.nsd" />
+            	<file path="ecoli.nt.nsi" vpath="ecoli.nt.nsi" />
+            	<file path="ecoli.nt.nsq" vpath="ecoli.nt.nsq" />
+         </sharedFiles>
+         <task>
+            	<inputs>
+               		<file path="seq($sequenceNumber).txt" vpath="seq($sequenceNumber).txt" />
+            	</inputs>
+            	<outputs>
+               		<file path="output($sequenceNumber).txt" vpath="output($sequenceNumber).txt" />
+            	</outputs>
+            	<commands>
+               		<execute cmd="blastall.exe" args="-p ($programName) -d ($database) -i seq($sequenceNumber).txt -o output($sequenceNumber).txt" />
+            	</commands>
+         </task>
+</psm>

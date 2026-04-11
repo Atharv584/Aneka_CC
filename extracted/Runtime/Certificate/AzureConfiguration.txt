@@ -1,0 +1,56 @@
+Before Add an Azure machine in the aneka cloud the machine that is used
+the following instruction should be executed in the machine used to instal
+Found Subscription name and subscription id
+1. Login in the azure portal.
+2. go to the SETTINGS section. This is the last option in the menu that is in left hand of the 
+   Microsoft azure console. Then  found the subscription section and the column SUBSCRIPTION is the
+   subscription name and the following column is SUBSCRIPTION ID.
+
+
+InstallCertificate
+1. Access the following link -> https://manage.windowsazure.com/publishsettings/Index?client=vs&SchemaVersion=1.0 that automatically saves a xxx.publishsettings file.
+2. Login with your account  
+3. Save the file in the following path -> C:\Program Files (x86)\Manjrasoft\Aneka.4.0\Runtime\Certificate
+
+4.  You need Microsoft Azure Powershell Command-line to do run the following commands.
+If you do not have one installed download and install it from: http://azure.microsoft.com/en-us/downloads/#cmd-line-tools
+
+    Open Powershell and execute the followings commands:  
+
+	cd "C:\Program Files (x86)\Manjrasoft\Aneka.4.0\Runtime\Certificate"
+	Set-ExecutionPolicy Unrestricted
+	Import-AzurePublishSettingsFile $filename
+	Set-ExecutionPolicy Restricted
+$filename is the xxx.publishsettings that you downloaded in the previous step.
+
+5. Find the certificate name in the azure portal. 
+   For this you need to log in https://manage.windowsazure.com and go to the SETTINGS section.
+   This is the last option in the menu that is in left hand of the Microsoft azure portal. Then 
+   in the top select the option MANAGEMENT CERTIFICATES. find the one that have the same name
+   of the file downloaded and in the option THUMBPRINT you can find the thumbprint to configurate
+   the azure cloud connection.
+7. Install the certificate as trusted certificate: windows+R -> certmgr.msc -> Personal->Certificate.
+   Double click over the certificate associated to the file downloaded.
+   Then go to options Details ->copy file to. Could be copy in "C:\Program Files (x86)\Manjrasoft\Aneka.4.0\Runtime\Certificate"
+   After the file is copy give double click in the file then Install certificate. 
+   Then select the option Place all the certificates in the following store. Browse an select Trusted Root Certification Authorities.
+   Next and finish and yes.
+
+8. If the machines will be acquired via auto provision, so it will be needed to authenticate the daemon service with the current user,
+   and in this way it could find the certificate. Otherwise this error can appear in the container log when the container tried to 
+   obtain the new machine: 
+   
+    System.Exception: Provision failed: System.Exception: Uri: The client certificate was not found. Please review thumbprint:
+   
+   To log the daemon: -windows+R -> services.msc
+                      -Search for the service Aneka::Daemon - [Port: 9000]
+                      -Sight click properties
+                      -Select the tab Log on.
+                      -Check this account
+                      -Write the user and password of the current user
+                      -Restart the service 
+
+Add existent machine
+
+-use chrome to download the certificate
+-save the certificate in Trusted Root Certification Authorities

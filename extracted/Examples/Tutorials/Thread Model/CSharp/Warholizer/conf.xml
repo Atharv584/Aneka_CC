@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Aneka>
+  <UseFileTransfer value="false" />
+  <Workspace value="($UserProjcts)\Warhol" />
+  <SingleSubmission value="false" />
+  <ResubmitMode value="AUTO" />
+  <PollingTime value="1000" />
+  <LogMessages value="true" />
+  <SchedulerUri value="tcp://localhost:9090/Aneka" />
+  <UserCredential type="Aneka.Security.UserCredentials" assembly="Aneka">
+    <Instance username="foo" password="bar"/>
+  </UserCredential>
+</Aneka>

@@ -1,0 +1,185 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+     "vm_adminPassword": {
+            "defaultValue": null,
+            "type": "securestring"
+        },
+        "vm_adminUserName": {
+            "defaultValue": "aneka",
+            "type": "string"
+        },
+       "location": {
+           "defaultValue": "australiasoutheast",
+           "type": "string"
+        },
+        "vm_Name": {
+           "defaultValue": null,
+           "type": "string"
+         },
+         "comp_Name": {
+            "defaultValue": "Aneka",
+            "type": "string"
+        },
+        "vm_Size": {
+            "defaultValue": "Standard_DS1",
+            "type": "string"
+        },
+        "networkSecurityGroups_name": {
+            "defaultValue": "Aneka-security",
+            "type": "string"
+        },
+        "virtualNetworks_name": {
+            "defaultValue": null,
+            "type": "string"
+        },
+        "virtualNetworkResourceGroup": {
+            "defaultValue": null,
+            "type": "string"
+        },
+        "imageUri": {
+            "defaultValue": null,
+            "type": "string"
+        },
+        "subnetName": {
+           "defaultValue": "FrontEnd",
+           "type": "string"
+        },
+        "StorageAccountName": {
+           "defaultValue": null,
+           "type": "string"
+        },
+        "vaultName": {
+           "defaultValue": null,
+           "type": "string"
+        }, 
+        "certificateUrl": {
+           "defaultValue": null,
+           "type": "string"
+        } 
+    },
+    "variables": {
+        "nicName": "[concat('nic', parameters('vm_Name'))]",
+        "publicIPAddressName": "[concat('publicIP', parameters('vm_Name'))]",
+        "api-version": "2015-06-15",
+        "osDiskVhdUri": "[concat('https', '://', parameters('StorageAccountName'), '.blob.core.windows.net', concat('/vhds/osDisk', parameters('vm_Name'),'.vhd'))]",
+        "vnetID": "[resourceId(parameters('virtualNetworkResourceGroup'), 'Microsoft.Network/virtualNetworks', parameters('virtualNetworks_name'))]",
+        "subnetRef": "[concat(variables('vnetID'),'/subnets/', parameters('subnetName'))]"
+    },
+    "resources": 
+    [
+            {
+            "apiVersion": "[variables('api-version')]",
+            "type": "Microsoft.Network/networkInterfaces",
+            "name": "[variables('nicName')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "ipConfigurations": [
+                    {
+                        "name": "ipconfig1",
+                        "properties": {
+                            "privateIPAllocationMethod": "Dynamic",
+                            "publicIPAddress": {
+                                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]"
+                             },
+                             "subnet": {
+                                "id": "[variables('subnetRef')]"
+                             }
+                        }
+                    }
+                ],
+                "dnsSettings": {
+                    "dnsServers": []
+                },
+                "enableIPForwarding": false,
+                "networkSecurityGroup": {
+                    "id": "[resourceId(parameters('virtualNetworkResourceGroup'),'Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_name'))]"
+                }
+            },
+            "dependsOn": [
+                "[concat('Microsoft.Network/publicIPAddresses/', variables('publicIPAddressName'))]"
+            ]
+            },
+            {
+            "apiVersion": "[variables('api-version')]",
+            "type": "Microsoft.Network/publicIPAddresses",
+            "name": "[variables('publicIPAddressName')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "publicIPAllocationMethod": "Dynamic",
+                "idleTimeoutInMinutes": 4
+                },
+            "dependsOn": []
+            },
+            {
+            "apiVersion": "[variables('api-version')]",
+            "type": "Microsoft.Compute/virtualMachines",
+            "name": "[parameters('vm_Name')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "hardwareProfile": {
+                     "vmSize": "[parameters('vm_Size')]"
+                },
+                "storageProfile": {
+                    "osDisk": {
+                        "name": "[concat(parameters('vm_Name'))]",
+                        "osType": "Windows",
+                        "createOption": "FromImage",
+		        "image": {
+			    "uri": "[parameters('imageUri')]"
+	                },
+                        "vhd": {
+                            "uri": "[variables('osDiskVhdUri')]"
+                        },
+                        "caching": "ReadWrite"
+                    },
+                    "dataDisks": []
+                },
+                "osProfile": {
+                    "computerName": "[parameters('comp_Name')]",
+                    "adminUsername": "[parameters('vm_adminUsername')]",
+                    "adminPassword": "[parameters('vm_adminPassword')]",
+                    "secrets": [
+                      {
+                         "sourceVault": {
+                              "id": "[resourceId(parameters('virtualNetworkResourceGroup'), 'Microsoft.KeyVault/vaults', parameters('vaultName'))]"
+                         },
+                         "vaultCertificates": [
+                         {
+                              "certificateUrl": "[parameters('certificateUrl')]",
+                              "certificateStore": "My"
+                         }
+                         ]
+                      }
+                    ],
+                    "windowsConfiguration": {
+                        "provisionVMAgent": true,
+                        "enableAutomaticUpdates": true,
+                        "winRM": {
+                            "listeners": [
+                              {
+                                "protocol": "http"
+                              },
+                              {
+                                "protocol": "https",
+                                "certificateUrl": "[parameters('certificateUrl')]"
+                              }
+                            ]
+                        }
+                    }
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[resourceId('Microsoft.Network/networkInterfaces',variables('nicName'))]"
+                        }
+                    ]
+                }
+            },
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
+            ]
+            }
+    ]
+}

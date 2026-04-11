@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <Groups>
+    <Group name="General">
+      <Property name="Path" value="C:\Reports" />
+      <Property name="File" value="$Date-$User" />
+    </Group>
+    <Group name="Document">
+      <Property name="Title" value="" />
+      <Property name="Author" value="" />
+      <Property name="Subject" value="" />
+    </Group>
+    <Group name="Layout">
+      <Propery name="RightMargin" value="40" />
+      <Propery name="LeftMargin" value="40" />
+    </Group>
+    <Group name="Header">
+      <Property name="Company" value="Manjrasoft" />
+      <Property name="Address" value="111, Barry St. Carlton" />
+      <Property name="Logo" value="logo.jpg" />
+    </Group>
+  </Groups>
+</configuration>

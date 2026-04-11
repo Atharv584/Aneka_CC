@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<configuration>
+  <Groups>
+    <Group name="Daemon">
+      <Property name="Port" value="9000" />
+      <Property name="FreshInstall" value="False" />
+      <Property name="EnableAutoUpdate" value="False" />
+      <Property name="HomeDirectory" value="C:\Program Files\Manjrasoft\Aneka.4.0\Runtime\Daemon" />
+      <Property name="SkipPostConfiguration" value="true" />
+      <Property name="ZombieMode" value="False" />
+    </Group>
+  </Groups>
+</configuration>

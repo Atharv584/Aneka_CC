@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<AzureRMResourcePoolProvider>
+	<VirtualNetwork>Aneka-VNET-SITE</VirtualNetwork>
+  <Subnet>FrontEnd</Subnet>
+  <ResourceGroup>Adel_Aneka_Test</ResourceGroup>
+	<SecurityGroup>Aneka-security</SecurityGroup>
+	<SubscriptionId>deb6d126-5cb8-470f-b967-6540279d470e</SubscriptionId>
+  <SubscriptionName>Microsoft Azure Sponsorship</SubscriptionName>
+  <UrlofImage> https://anekastorageacc.blob.core.windows.net/system/Microsoft.Compute/Images/aneka/anekavm-osDisk.61cef744-c1cf-4019-a03f-7894edd4f302.vhd</UrlofImage>
+  <InstanceType>Standard_DS1</InstanceType>
+  <AvailabilityZone>Australia_Southeast</AvailabilityZone>
+  <StorageAccountName>anekastorageacc</StorageAccountName>
+  <StorageAccountKey>JqesoIJXWvuDsrIFxqAZ6FF1dpznV2jW6eJ9U8aASEO0iyShhVExT9l3ZHs+YY1i37Opgi/mQdoeqKt8yNTMkw==</StorageAccountKey>
+  <AdminUsername>aneka</AdminUsername>
+  <AdminPassword>aneka1234$</AdminPassword>
+	<TenantId>b33823ea-6faf-4f0b-967f-de5f4933f22b</TenantId>
+  <ClientId>90158e70-3d93-4237-a225-52df16ca8f9b</ClientId>
+  <ClientSecret>5S7Re1A9zINGIeCsPY3mvuW11fNxX4PQc2mAJ/tGQ4Q=</ClientSecret>
+  <VaultName>AnekaKeyVault</VaultName><CertificateUrl>https://anekakeyvault.vault.azure.net:443/secrets/anekasecret/55395a1618bc4a2293395bc7c38a9fee</CertificateUrl>
+  <Cost>0.14</Cost>
+  <Cores>1</Cores>
+  <OutNetworkCost>0.14</OutNetworkCost>
+  <InstantiationTimeVM>250</InstantiationTimeVM>
+</AzureRMResourcePoolProvider>

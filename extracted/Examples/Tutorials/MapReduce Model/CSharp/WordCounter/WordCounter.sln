@@ -1,0 +1,38 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCounter.Driver", "WordCounter.Driver\WordCounter.Driver.csproj", "{27CC60B1-24DE-4907-A1B1-20407BBDBFC8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCounter.Library", "WordCounter.Library\WordCounter.Library.csproj", "{2806B018-C2B7-47F1-AF7D-DECD255A9037}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCounter.Parser", "WordCounter.Parser\WordCounter.Parser.csproj", "{01A6DB39-0B36-43D9-B48F-FA439835DD95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCounter.Files", "WordCounter.Files\WordCounter.Files.csproj", "{DF8085C7-C797-416D-9244-A1BF676313E5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27CC60B1-24DE-4907-A1B1-20407BBDBFC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27CC60B1-24DE-4907-A1B1-20407BBDBFC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27CC60B1-24DE-4907-A1B1-20407BBDBFC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27CC60B1-24DE-4907-A1B1-20407BBDBFC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2806B018-C2B7-47F1-AF7D-DECD255A9037}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2806B018-C2B7-47F1-AF7D-DECD255A9037}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2806B018-C2B7-47F1-AF7D-DECD255A9037}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2806B018-C2B7-47F1-AF7D-DECD255A9037}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01A6DB39-0B36-43D9-B48F-FA439835DD95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01A6DB39-0B36-43D9-B48F-FA439835DD95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01A6DB39-0B36-43D9-B48F-FA439835DD95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01A6DB39-0B36-43D9-B48F-FA439835DD95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF8085C7-C797-416D-9244-A1BF676313E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF8085C7-C797-416D-9244-A1BF676313E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF8085C7-C797-416D-9244-A1BF676313E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF8085C7-C797-416D-9244-A1BF676313E5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

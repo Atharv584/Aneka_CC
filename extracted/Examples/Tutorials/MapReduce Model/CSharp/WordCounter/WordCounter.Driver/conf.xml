@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Aneka>
+  <UseFileTransfer value="false" />
+  <Workspace value="($UserProjects)\WordCounter" />
+  <SingleSubmission value="false" />
+  <ResubmitMode value="AUTO" />
+  <PollingTime value="1000" />
+  <LogMessages value="true" />
+  <SchedulerUri value="tcp://localhost:9090/Aneka" />
+  <UserCredential type="Aneka.Security.UserCredentials" assembly="Aneka.dll">
+    <UserCredentials username="Administrator" password=""/>
+  </UserCredential>
+
+  <Groups>
+    <Group name="MapReduce">
+      <Property name="LogFile" value="WordCounter.log" />
+      <Property name="FetchResult" value="true" />
+      <Property name="UseCombiner" value="true" />
+      <Property name="SynchReduce" value="true" />
+      <Property name="IsInputReady" value="false" />
+      <Property name="Partitions" value="1"/>
+      <Property name="Attempts" value="3" />
+    </Group>
+  </Groups>
+</Aneka>

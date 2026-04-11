@@ -1,0 +1,87 @@
+<Window x:Class="AnekaTaskScheduler.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aneka Task Scheduling Dashboard" Height="600" Width="1000" Background="#1E1E1E">
+    
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3F3F46"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Task Submission Panel -->
+        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Background="#252526" Padding="15" Margin="0,0,10,10">
+            <StackPanel>
+                <TextBlock Text="Submit New Job" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" />
+                
+                <Label Content="Job Name:" />
+                <TextBox x:Name="txtJobName" Margin="0,0,0,10" Height="25"/>
+                
+                <Label Content="Programming Model:" />
+                <ComboBox x:Name="cmbTaskType" Margin="0,0,0,10" Height="25">
+                    <ComboBoxItem Content="Aneka Thread" IsSelected="True" Tag="Thread"/>
+                    <ComboBoxItem Content="Aneka MapReduce" Tag="MapReduce"/>
+                    <ComboBoxItem Content="Aneka Parameter Sweep" Tag="ParameterSweep"/>
+                </ComboBox>
+
+                <Label Content="Payload / Constraints:" />
+                <TextBox x:Name="txtPayload" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,15"/>
+
+                <Button Content="Enqueue Task" Click="BtnSubmit_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- Active Queue Dashboard -->
+        <DockPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" Margin="0,0,0,10">
+            <TextBlock Text="Task Queue Monitor" FontSize="18" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,10"/>
+            <DataGrid x:Name="gridTasks" AutoGenerateColumns="False" IsReadOnly="True" 
+                      Background="#2D2D30" RowBackground="#1E1E1E" Foreground="Black">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID (Guid)" Binding="{Binding Id}" Width="250" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding TaskName}" Width="150" />
+                    <DataGridTextColumn Header="Model" Binding="{Binding Type}" Width="100"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                    <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Output Logs -->
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="#252526" Padding="10">
+            <DockPanel>
+                <TextBlock Text="System Console Logs" FontSize="14" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtLogs" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

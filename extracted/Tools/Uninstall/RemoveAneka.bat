@@ -1,0 +1,1 @@
+msiexec.exe /L*v C:\Windows\Temp\aneka.4.0.uninstall.log /uninstall {6B87216B-4EFB-4F33-AC59-72508F6E6BAE}

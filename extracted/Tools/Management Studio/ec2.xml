@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<AmazonEC2ResourcePoolProvider>
+	<FtpRepositoryServer>ftp://168.63.173.201</FtpRepositoryServer>
+	<FtpUser>aneka</FtpUser>
+	<FtpPassword>Manjrasoft!</FtpPassword>
+	<KeyName></KeyName>
+    <AccessKey>AKIAI3XXKW5AVU45CKLQ</AccessKey>    
+	<SecretAccessKey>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</SecretAccessKey>
+	<SecurityGroup>
+	</SecurityGroup>
+    <InstallCommands>
+	</InstallCommands>
+    <UninstallCommands>
+	</UninstallCommands>
+	<ImageId></ImageId>
+	<TypeNetwork>HybridNetwork</TypeNetwork>
+	<InstanceType>Small</InstanceType>
+    <AvailabilityZone>us_east_1a</AvailabilityZone>
+    <ComputerName>compuAneka</ComputerName>
+    <AdminPassword>Manjrasoft!</AdminPassword>
+	<AdminUsername>aneka</AdminUsername>
+    <ServiceUrl>anekastorage</ServiceUrl>
+	<InstallationTotal>true</InstallationTotal>
+</AmazonEC2ResourcePoolProvider>

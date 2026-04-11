@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Aneka>
+  <UseFileTransfer value="false" />
+  <Workspace value="($UserProjects)\Mandelbrot" />
+  <SingleSubmission value="false" />
+  <ResubmitMode value="AUTO" />
+  <PollingTime value="10" />
+  <LogMessages value="false" />
+  <SchedulerUri value="tcp://localhost:9090/Aneka" />
+  <Groups />
+</Aneka>
